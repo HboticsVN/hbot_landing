@@ -1,0 +1,248 @@
+---
+import { HARDWARE_HOTSPOTS, withBase } from '../config/site';
+
+const firstHotspot = HARDWARE_HOTSPOTS[0];
+---
+
+<section id="phan-cung" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
+        Nền tảng phần cứng thực tế · Sim-to-Real 1-1
+      </div>
+      <h2 class="mt-2 text-2xl font-bold text-white sm:text-4xl">
+        Khám phá cấu tạo robot HBOT thật
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+        Bấm trực tiếp vào từng điểm sáng trên ảnh (hoặc chọn danh sách bên cạnh) để xem chi tiết linh kiện và ánh xạ
+        sang các package ROS 2 trong khóa học.
+      </p>
+    </div>
+    <span
+      class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-300"
+    >
+      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      HBOT V1.0 · Interactive Explorer
+    </span>
+  </div>
+
+  <div class="mt-10 grid items-start gap-8 lg:grid-cols-12">
+    <!-- Left: Interactive Annotated Photo -->
+    <div class="lg:col-span-7">
+      <div class="glass-card relative overflow-hidden rounded-2xl p-2 sm:p-3">
+        <div class="relative overflow-hidden rounded-xl bg-slate-950">
+          <img
+            src={withBase('/images/hbot.png')}
+            alt="Robot tự hành HBOT thực tế với LiDAR, Raspberry Pi, khung in 3D, động cơ và bánh xe vi sai"
+            loading="lazy"
+            class="block w-full select-none object-cover"
+          />
+
+          <!-- Subtle bottom scrim for HUD readability -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+
+          <!-- Interactive Hotspot Pins -->
+          {HARDWARE_HOTSPOTS.map((spot, idx) => (
+            <button
+              type="button"
+              data-hotspot-btn={spot.id}
+              aria-label={`Xem chi tiết ${spot.name}`}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              style={`left: ${spot.x}%; top: ${spot.y}%;`}
+              class="hotspot-pin group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
+            >
+              <!-- Animated Ping Ring -->
+              <span
+                class={`hotspot-ping absolute inset-0 rounded-full ${
+                  idx === 0 ? 'bg-cyan-400/70' : 'bg-white/50'
+                } animate-ping`}
+              ></span>
+
+              <!-- Numbered Pin Core -->
+              <span
+                class={`hotspot-dot relative flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-extrabold shadow-lg transition-transform duration-200 group-hover:scale-110 sm:h-9 sm:w-9 ${
+                  idx === 0
+                    ? 'scale-110 border-white bg-cyan-400 text-slate-950 shadow-cyan-500/50'
+                    : 'border-cyan-300 bg-slate-950/90 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+                }`}
+              >
+                {spot.index}
+              </span>
+
+              <!-- Floating Pill Label (visible on hover or when active on sm+) -->
+              <span
+                class={`hotspot-label pointer-events-none absolute left-1/2 top-full mt-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold shadow-md transition-opacity sm:block ${
+                  idx === 0
+                    ? 'border-cyan-400/70 bg-slate-950/95 text-cyan-200 opacity-100'
+                    : 'border-slate-700 bg-slate-950/90 text-slate-200 opacity-0 group-hover:opacity-100'
+                }`}
+              >
+                {spot.shortLabel}
+              </span>
+            </button>
+          ))}
+
+          <!-- Bottom HUD Caption -->
+          <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-slate-200">
+            <span class="rounded-md bg-slate-950/75 px-2.5 py-1 backdrop-blur-sm">
+              Bấm số 1–5 trên ảnh để xem chi tiết
+            </span>
+            <span class="hidden rounded-md bg-slate-950/75 px-2.5 py-1 text-cyan-300 backdrop-blur-sm sm:inline">
+              BOM đầy đủ có trong gói Pro &amp; K1
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Active Detail Panel + Component Selector List -->
+    <div class="space-y-4 lg:col-span-5">
+      <!-- Active Component Detail Card -->
+      <div id="hardware-detail-card" class="glass-card-highlight rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span
+            id="hw-badge"
+            class="rounded-md bg-cyan-500/15 px-2.5 py-1 font-mono text-xs font-bold text-cyan-300"
+          >
+            0{firstHotspot.index} · {firstHotspot.shortLabel}
+          </span>
+          <span
+            id="hw-module"
+            class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300"
+          >
+            {firstHotspot.moduleTag}
+          </span>
+        </div>
+
+        <h3 id="hw-title" class="mt-3.5 text-lg font-bold text-white sm:text-xl">
+          {firstHotspot.name}
+        </h3>
+        <p id="hw-desc" class="mt-2 text-sm leading-relaxed text-slate-300">
+          {firstHotspot.desc}
+        </p>
+
+        <div class="mt-4 space-y-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 font-mono text-xs">
+          <div class="text-slate-400">
+            <span class="text-slate-500">Thông số:</span>{' '}
+            <span id="hw-spec" class="text-slate-200">{firstHotspot.spec}</span>
+          </div>
+          <div class="text-slate-400">
+            <span class="text-slate-500">ROS 2:</span>{' '}
+            <span id="hw-ros" class="text-cyan-300">{firstHotspot.rosMapping}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Selector List -->
+      <div class="glass-card rounded-2xl p-3">
+        <div class="px-2.5 pb-2 pt-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          5 Thành phần cốt lõi của HBOT
+        </div>
+        <div class="space-y-1.5">
+          {HARDWARE_HOTSPOTS.map((spot, idx) => (
+            <button
+              type="button"
+              data-hotspot-list={spot.id}
+              class={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
+                idx === 0
+                  ? 'border-cyan-400/50 bg-cyan-500/10 text-white'
+                  : 'border-transparent bg-slate-950/40 text-slate-300 hover:border-slate-700 hover:bg-slate-900/70'
+              }`}
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                    idx === 0 ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-cyan-300'
+                  }`}
+                >
+                  {spot.index}
+                </span>
+                <span class="text-sm font-medium">{spot.shortLabel}</span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">{spot.moduleTag}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ hotspots: HARDWARE_HOTSPOTS }}>
+  const pinButtons = document.querySelectorAll('[data-hotspot-btn]');
+  const listButtons = document.querySelectorAll('[data-hotspot-list]');
+
+  const badgeEl = document.getElementById('hw-badge');
+  const moduleEl = document.getElementById('hw-module');
+  const titleEl = document.getElementById('hw-title');
+  const descEl = document.getElementById('hw-desc');
+  const specEl = document.getElementById('hw-spec');
+  const rosEl = document.getElementById('hw-ros');
+
+  function selectHotspot(id) {
+    const spot = hotspots.find((h) => h.id === id);
+    if (!spot) return;
+
+    if (badgeEl) badgeEl.textContent = `0${spot.index} · ${spot.shortLabel}`;
+    if (moduleEl) moduleEl.textContent = spot.moduleTag;
+    if (titleEl) titleEl.textContent = spot.name;
+    if (descEl) descEl.textContent = spot.desc;
+    if (specEl) specEl.textContent = spot.spec;
+    if (rosEl) rosEl.textContent = spot.rosMapping;
+
+    pinButtons.forEach((btn) => {
+      const isActive = btn.getAttribute('data-hotspot-btn') === id;
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+      const dot = btn.querySelector('.hotspot-dot');
+      const ping = btn.querySelector('.hotspot-ping');
+      const label = btn.querySelector('.hotspot-label');
+
+      if (dot) {
+        dot.className = `hotspot-dot relative flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-extrabold shadow-lg transition-transform duration-200 group-hover:scale-110 sm:h-9 sm:w-9 ${
+          isActive
+            ? 'scale-110 border-white bg-cyan-400 text-slate-950 shadow-cyan-500/50'
+            : 'border-cyan-300 bg-slate-950/90 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+        }`;
+      }
+      if (ping) {
+        ping.className = `hotspot-ping absolute inset-0 rounded-full animate-ping ${
+          isActive ? 'bg-cyan-400/70' : 'bg-white/40'
+        }`;
+      }
+      if (label) {
+        label.className = `hotspot-label pointer-events-none absolute left-1/2 top-full mt-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold shadow-md transition-opacity sm:block ${
+          isActive
+            ? 'border-cyan-400/70 bg-slate-950/95 text-cyan-200 opacity-100'
+            : 'border-slate-700 bg-slate-950/90 text-slate-200 opacity-0 group-hover:opacity-100'
+        }`;
+      }
+    });
+
+    listButtons.forEach((btn) => {
+      const isActive = btn.getAttribute('data-hotspot-list') === id;
+      btn.className = `flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
+        isActive
+          ? 'border-cyan-400/50 bg-cyan-500/10 text-white'
+          : 'border-transparent bg-slate-950/40 text-slate-300 hover:border-slate-700 hover:bg-slate-900/70'
+      }`;
+      const numBadge = btn.querySelector('span');
+      if (numBadge) {
+        numBadge.className = `flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+          isActive ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-cyan-300'
+        }`;
+      }
+    });
+  }
+
+  pinButtons.forEach((btn) => {
+    const id = btn.getAttribute('data-hotspot-btn');
+    btn.addEventListener('click', () => selectHotspot(id));
+    btn.addEventListener('mouseenter', () => selectHotspot(id));
+  });
+
+  listButtons.forEach((btn) => {
+    const id = btn.getAttribute('data-hotspot-list');
+    btn.addEventListener('click', () => selectHotspot(id));
+  });
+</script>

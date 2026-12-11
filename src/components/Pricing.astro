@@ -11,8 +11,8 @@ import { PRICING_TIERS, SITE } from '../config/site';
       Chọn lộ trình phù hợp với mục tiêu của bạn
     </h2>
     <p class="mt-3 text-sm text-slate-400 sm:text-base">
-      Thanh toán linh hoạt qua <strong>VietQR ngân hàng nội địa</strong> (không cần thẻ Visa) · Toàn bộ video &amp;
-      cộng đồng học tập vận hành gọn gàng trên <strong>Skool</strong>.
+      Thanh toán linh hoạt qua <strong>VietQR ngân hàng nội địa</strong> (không cần thẻ Visa) · Toàn bộ video bài giảng
+      lưu trữ trên <strong>Google Drive</strong> &amp; hỗ trợ cộng đồng trực tiếp trên <strong>Discord</strong>.
     </p>
     <div
       class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300"
@@ -38,12 +38,14 @@ import { PRICING_TIERS, SITE } from '../config/site';
           <h3 class="text-lg font-bold text-white">{tier.name}</h3>
           <p class="mt-1 text-xs leading-relaxed text-slate-400">{tier.subtitle}</p>
 
-          <div class="mt-5 flex items-baseline gap-2">
-            <span class="font-mono text-3xl font-extrabold text-white">{tier.priceDisplay}</span>
+          <div class="mt-5">
+            <div class="font-mono text-2xl font-extrabold tracking-tight text-white">
+              {tier.priceDisplay}
+            </div>
             {tier.originalPriceDisplay && (
-              <span class="font-mono text-sm text-slate-500 line-through">
+              <div class="mt-1 font-mono text-xs text-slate-500 line-through">
                 {tier.originalPriceDisplay}
-              </span>
+              </div>
             )}
           </div>
 

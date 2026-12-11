@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../config/site';
+import { SITE, withBase } from '../config/site';
 
 interface Props {
   title?: string;
@@ -18,6 +18,8 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/images/logo.png')} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -34,26 +36,31 @@ const {
     <!-- Top Sticky Navigation -->
     <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-white">
+        <a href={withBase('/')} class="flex items-center gap-2.5 font-bold tracking-tight text-white">
           <span
-            class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-emerald-400 font-mono text-sm font-extrabold text-slate-950"
+            class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-white p-1 shadow-sm"
           >
-            HB
+            <img
+              src={withBase('/images/logo.png')}
+              alt={SITE.brand}
+              class="h-full w-full object-contain"
+            />
           </span>
           <span class="text-base sm:text-lg">{SITE.brand}</span>
         </a>
 
         <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-          <a href="/#ket-qua" class="transition hover:text-cyan-300">Sản phẩm đầu ra</a>
-          <a href="/#giao-trinh" class="transition hover:text-cyan-300">Giáo trình</a>
-          <a href="/#hoc-phi" class="transition hover:text-cyan-300">Học phí</a>
-          <a href="/#giang-vien" class="transition hover:text-cyan-300">Giảng viên</a>
-          <a href="/blog" class="transition hover:text-cyan-300">Blog kỹ thuật</a>
+          <a href={withBase('/#ket-qua')} class="transition hover:text-cyan-300">Sản phẩm đầu ra</a>
+          <a href={withBase('/#phan-cung')} class="transition hover:text-cyan-300">Robot HBOT</a>
+          <a href={withBase('/#giao-trinh')} class="transition hover:text-cyan-300">Giáo trình</a>
+          <a href={withBase('/#hoc-phi')} class="transition hover:text-cyan-300">Học phí</a>
+          <a href={withBase('/#giang-vien')} class="transition hover:text-cyan-300">Giảng viên</a>
+          <a href={withBase('/blog')} class="transition hover:text-cyan-300">Blog kỹ thuật</a>
         </nav>
 
         <div class="flex items-center gap-2.5">
           <a
-            href="/#hoc-phi"
+            href={withBase('/#hoc-phi')}
             class="rounded-lg bg-cyan-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-4 sm:text-sm"
           >
             Đăng ký K1
@@ -77,18 +84,18 @@ const {
         <div>
           <div class="font-semibold text-white">Liên kết nhanh</div>
           <ul class="mt-2 space-y-1.5">
-            <li><a href="/#giao-trinh" class="hover:text-cyan-300">Giáo trình 8 Module</a></li>
-            <li><a href="/#hoc-phi" class="hover:text-cyan-300">Bảng học phí & Cohort K1</a></li>
-            <li><a href="/blog" class="hover:text-cyan-300">Blog kỹ thuật ROS 2</a></li>
-            <li><a href="/#faq" class="hover:text-cyan-300">Câu hỏi thường gặp</a></li>
+            <li><a href={withBase('/#giao-trinh')} class="hover:text-cyan-300">Giáo trình 8 Module</a></li>
+            <li><a href={withBase('/#hoc-phi')} class="hover:text-cyan-300">Bảng học phí & Cohort K1</a></li>
+            <li><a href={withBase('/blog')} class="hover:text-cyan-300">Blog kỹ thuật ROS 2</a></li>
+            <li><a href={withBase('/#faq')} class="hover:text-cyan-300">Câu hỏi thường gặp</a></li>
           </ul>
         </div>
         <div>
           <div class="font-semibold text-white">Cộng đồng & Hỗ trợ</div>
           <ul class="mt-2 space-y-1.5">
             <li>
-              <a href={SITE.skoolCommunityUrl} target="_blank" rel="noreferrer" class="hover:text-cyan-300">
-                Cộng đồng học tập trên Skool ↗
+              <a href={SITE.discordInviteUrl} target="_blank" rel="noreferrer" class="hover:text-cyan-300">
+                Cộng đồng học tập trên Discord ↗
               </a>
             </li>
             <li>

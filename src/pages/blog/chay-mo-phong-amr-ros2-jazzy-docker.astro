@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { SITE } from '../../config/site';
+import { SITE, withBase } from '../../config/site';
 ---
 
 <Layout
@@ -8,7 +8,7 @@ import { SITE } from '../../config/site';
   description="Hướng dẫn chạy mô phỏng robot tự hành HBOT (ROS 2 Jazzy + Gazebo Harmonic + SLAM + Nav2 + Web HMI) trong 15 phút không cần cài ROS thủ công."
 >
   <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-    <a href="/blog" class="font-mono text-xs text-cyan-400 hover:underline">← Quay lại Blog kỹ thuật</a>
+    <a href={withBase('/blog')} class="font-mono text-xs text-cyan-400 hover:underline">← Quay lại Blog kỹ thuật</a>
 
     <div class="mt-5 flex items-center gap-3 text-xs">
       <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 font-mono font-semibold text-cyan-300">
@@ -52,20 +52,20 @@ cd hbot-edu &amp;&amp; chmod +x hbot_edu.sh
         <div class="font-mono text-xs font-semibold text-cyan-300">NHẬN MINI-LAB MIỄN PHÍ</div>
         <h3 class="mt-2 text-lg font-bold text-white">Muốn xem video thao tác từng bước &amp; nhận repo mẫu?</h3>
         <p class="mt-2 text-sm text-slate-300">
-          Tham gia Cộng đồng Skool miễn phí của <strong>{SITE.brand}</strong> để mở khóa ngay Classroom Mini-lab 15p
-          và đặt câu hỏi trực tiếp nếu máy bạn gặp lỗi Docker/WSL2.
+          Tham gia server Discord miễn phí của <strong>{SITE.brand}</strong> để nhận link Google Drive video Mini-lab
+          15p và đặt câu hỏi trực tiếp nếu máy bạn gặp lỗi Docker/WSL2.
         </p>
         <div class="mt-5 flex flex-wrap gap-3">
           <a
-            href={SITE.skoolCommunityUrl}
+            href={SITE.discordInviteUrl}
             target="_blank"
             rel="noreferrer"
             class="rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
           >
-            Vào Skool nhận miễn phí ↗
+            Vào Discord nhận miễn phí ↗
           </a>
           <a
-            href="/#hoc-phi"
+            href={withBase('/#hoc-phi')}
             class="rounded-xl border border-slate-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-cyan-400"
           >
             Xem lộ trình Cohort K1

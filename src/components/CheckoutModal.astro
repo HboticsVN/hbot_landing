@@ -3,7 +3,9 @@ import { PRICING_TIERS, SITE } from '../config/site';
 
 const serializedTiers = JSON.stringify(PRICING_TIERS);
 const serializedVietQr = JSON.stringify(SITE.vietqr);
-const skoolUrl = SITE.skoolCommunityUrl;
+const orderWebhookUrl = SITE.orderWebhookUrl;
+const discordUrl = SITE.discordInviteUrl;
+const freeDriveUrl = SITE.freeMiniLabDriveUrl;
 ---
 
 <!-- Modal Backdrop -->
@@ -31,24 +33,36 @@ const skoolUrl = SITE.skoolCommunityUrl;
       </span>
       <h3 class="mt-3 text-xl font-bold text-white">Nhận Mini-lab Docker HBOT trong 15 phút</h3>
       <p class="mt-2 text-sm leading-relaxed text-slate-300">
-        Toàn bộ video hướng dẫn cài Docker + chạy thử mô phỏng ROS 2 Jazzy &amp; SLAM 2D được mở miễn phí ngay tại
-        <strong> Classroom 1 trên Cộng đồng Skool HBOT Robotics Lab</strong>.
+        Toàn bộ video hướng dẫn cài Docker + chạy thử mô phỏng ROS 2 Jazzy &amp; SLAM 2D được chia sẻ miễn phí qua
+        <strong>Google Drive</strong> và hỗ trợ kỹ thuật trực tiếp trên <strong>Discord HBOT Robotics Lab</strong>.
       </p>
 
       <ol class="mt-5 space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-300">
-        <li><strong class="text-cyan-300">Bước 1:</strong> Bấm nút bên dưới để tham gia Cộng đồng Skool miễn phí.</li>
-        <li><strong class="text-cyan-300">Bước 2:</strong> Mở mục <em>Classroom → HBOT Quickstart 15p</em> để tải repo &amp; xem video.</li>
+        <li><strong class="text-cyan-300">Bước 1:</strong> Tham gia server Discord HBOT Robotics Lab miễn phí để nhận link &amp; hỏi lỗi cài đặt.</li>
+        <li><strong class="text-cyan-300">Bước 2:</strong> Mở kênh <em>#quickstart-15p</em> (hoặc thư mục Google Drive Mini-lab) để tải repo &amp; xem video.</li>
         <li><strong class="text-cyan-300">Bước 3:</strong> Chạy <code class="font-mono text-xs text-emerald-300">./hbot_edu.sh slam</code> kiểm tra trực tiếp trên máy bạn.</li>
       </ol>
 
-      <a
-        href={skoolUrl}
-        target="_blank"
-        rel="noreferrer"
-        class="mt-6 flex w-full items-center justify-center rounded-xl bg-cyan-400 px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
-      >
-        Mở Skool &amp; Nhận Mini-lab Miễn phí ↗
-      </a>
+      <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <a
+          href={discordUrl}
+          target="_blank"
+          rel="noreferrer"
+          class="flex flex-1 items-center justify-center rounded-xl bg-cyan-400 px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
+        >
+          Tham gia Discord nhận Mini-lab ↗
+        </a>
+        {freeDriveUrl && (
+          <a
+            href={freeDriveUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-3.5 text-sm font-semibold text-white transition hover:border-cyan-400"
+          >
+            Mở Google Drive ↗
+          </a>
+        )}
+      </div>
     </div>
 
     <!-- PAID VIETQR VIEW -->
@@ -85,17 +99,30 @@ const skoolUrl = SITE.skoolCommunityUrl;
             />
           </div>
         </div>
-        <div>
-          <label for="student-email" class="block text-xs font-medium text-slate-300">
-            Email (dùng để mời vào Skool Classroom &amp; GitHub Repo) *
-          </label>
-          <input
-            id="student-email"
-            type="email"
-            required
-            placeholder="email.cua.ban@gmail.com"
-            class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
-          />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="student-email" class="block text-xs font-medium text-slate-300">
+              Gmail (cấp quyền Google Drive &amp; GitHub) *
+            </label>
+            <input
+              id="student-email"
+              type="email"
+              required
+              placeholder="email.cua.ban@gmail.com"
+              class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
+            />
+          </div>
+          <div>
+            <label for="student-discord" class="block text-xs font-medium text-slate-300">
+              Discord Username (cấp role học viên)
+            </label>
+            <input
+              id="student-discord"
+              type="text"
+              placeholder="ten_discord_cua_ban"
+              class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
+            />
+          </div>
         </div>
 
         <button
@@ -138,19 +165,22 @@ const skoolUrl = SITE.skoolCommunityUrl;
           </div>
         </div>
 
+        <p id="order-sync-status" class="hidden text-xs text-slate-400"></p>
+
         <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-3.5 text-xs leading-relaxed text-slate-300">
           <strong class="text-emerald-300">Quy trình kích hoạt tài khoản:</strong><br />
-          1. Quét mã VietQR trên bằng app ngân hàng bất kỳ.<br />
-          2. Hệ thống SePay tự động ghi nhận giao dịch; link mời vào <strong>Skool Classroom</strong> &amp; quyền truy cập
-          <strong>GitHub Repo hbot-edu</strong> sẽ được gửi tới email của bạn trong vòng 15 phút (hoặc nhắn Zalo hỗ trợ:
-          <strong class="text-white">{SITE.vietqr.zaloSupport}</strong>).
+          1. Quét mã VietQR trên bằng app ngân hàng bất kỳ (giữ nguyên nội dung chuyển khoản).<br />
+          2. Sau khi chuyển khoản, nhắn Zalo hỗ trợ (<strong class="text-white">{SITE.vietqr.zaloSupport}</strong>) hoặc
+          vào <strong>Discord</strong> kèm <strong>Gmail + Discord username</strong> để được cấp quyền thư mục video
+          <strong>Google Drive</strong>, mời vào <strong>GitHub Repo hbot-edu</strong> và gán role kênh học viên trong
+          vòng 15 phút.
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<script define:vars={{ serializedTiers, serializedVietQr }}>
+<script define:vars={{ serializedTiers, serializedVietQr, orderWebhookUrl }}>
   const tiers = JSON.parse(serializedTiers);
   const vietqr = JSON.parse(serializedVietQr);
 
@@ -169,8 +199,23 @@ const skoolUrl = SITE.skoolCommunityUrl;
   const qrAmount = document.getElementById('qr-amount');
   const qrMemo = document.getElementById('qr-memo');
   const copyMemoBtn = document.getElementById('copy-memo-btn');
+  const syncStatus = document.getElementById('order-sync-status');
 
   let activeTier = null;
+  let lastSubmittedKey = '';
+  let currentMemo = '';
+
+  function generateOrderCode(length = 5) {
+    // Bỏ 0/O/1/I/L để tránh nhầm lẫn khi đọc hoặc gõ tay
+    const chars = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+    const bytes = new Uint8Array(length);
+    crypto.getRandomValues(bytes);
+    let out = '';
+    for (let i = 0; i < length; i++) {
+      out += chars[bytes[i] % chars.length];
+    }
+    return out;
+  }
 
   function openModal(tierId) {
     activeTier = tiers.find((t) => t.id === tierId);
@@ -187,6 +232,10 @@ const skoolUrl = SITE.skoolCommunityUrl;
       freeView.classList.add('hidden');
       paidView.classList.remove('hidden');
       qrPanel.classList.add('hidden');
+      if (syncStatus) {
+        syncStatus.textContent = '';
+        syncStatus.classList.add('hidden');
+      }
       modalTitle.textContent = `Đăng ký: ${activeTier.name} (${activeTier.priceDisplay})`;
       modalSubtitle.textContent = activeTier.subtitle;
     }
@@ -211,13 +260,19 @@ const skoolUrl = SITE.skoolCommunityUrl;
     if (e.key === 'Escape') closeModal();
   });
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!activeTier) return;
 
+    const studentName = document.getElementById('student-name').value.trim();
     const rawPhone = document.getElementById('student-phone').value.trim();
-    const cleanPhone = rawPhone.replace(/[^0-9]/g, '') || 'SDT';
-    const memo = `HBOT ${activeTier.code} ${cleanPhone}`;
+    const studentEmail = document.getElementById('student-email').value.trim();
+    const studentDiscord = document.getElementById('student-discord').value.trim();
+
+    const formFingerprint = `${activeTier.code}|${studentName}|${rawPhone}|${studentEmail}|${studentDiscord}`;
+    const isSameSubmission = formFingerprint === lastSubmittedKey && Boolean(currentMemo);
+    const memo = isSameSubmission ? currentMemo : generateOrderCode(8);
+    currentMemo = memo;
 
     const qrUrl =
       `https://img.vietqr.io/image/${encodeURIComponent(vietqr.bankId)}-${encodeURIComponent(vietqr.accountNo)}-${encodeURIComponent(vietqr.template)}.png` +
@@ -232,6 +287,51 @@ const skoolUrl = SITE.skoolCommunityUrl;
     qrAmount.textContent = activeTier.priceDisplay;
     qrMemo.textContent = memo;
     qrPanel.classList.remove('hidden');
+
+    if (!orderWebhookUrl) {
+      console.info('[HBOT] orderWebhookUrl chưa cấu hình trong src/config/site.ts — bỏ qua bước gửi Google Sheets.');
+      return;
+    }
+
+    if (isSameSubmission) return;
+
+    if (syncStatus) {
+      syncStatus.textContent = 'Đang lưu thông tin đăng ký...';
+      syncStatus.className = 'text-xs text-cyan-300';
+    }
+
+    try {
+      await fetch(orderWebhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          type: 'order_registration',
+          timestamp: new Date().toISOString(),
+          memo,
+          tierId: activeTier.id,
+          tierCode: activeTier.code,
+          tierName: activeTier.name,
+          amountVnd: activeTier.priceVnd,
+          name: studentName,
+          phone: rawPhone,
+          email: studentEmail,
+          discord: studentDiscord,
+          sourceUrl: window.location.href,
+        }),
+      });
+      lastSubmittedKey = formFingerprint;
+      if (syncStatus) {
+        syncStatus.textContent = '✓ Đã ghi nhận thông tin đăng ký vào hệ thống. Bạn chỉ cần quét mã VietQR để hoàn tất.';
+        syncStatus.className = 'text-xs text-emerald-300';
+      }
+    } catch {
+      if (syncStatus) {
+        syncStatus.textContent =
+          'Không thể gửi tự động lúc này — bạn vẫn có thể quét mã VietQR và nhắn Zalo hỗ trợ kèm Gmail để kích hoạt.';
+        syncStatus.className = 'text-xs text-amber-300';
+      }
+    }
   });
 
   copyMemoBtn?.addEventListener('click', async () => {

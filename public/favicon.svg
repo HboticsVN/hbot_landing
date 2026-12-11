@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <style>
+      .brand-text {
+        font-family: 'Montserrat', 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+        font-weight: 700;
+        font-size: 215px;
+        letter-spacing: -4px;
+      }
+    </style>
+    
+    <clipPath id="upper-arc-clip">
+      <rect x="475" y="290" width="260" height="225" />
+    </clipPath>
+    <clipPath id="lower-arc-clip">
+      <rect x="380" y="455" width="350" height="240" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="Hbotics-Icon">
+    
+    <path fill="#192837" d="M 438 140 L 504 245 L 467 245 L 467 442 L 409 442 L 409 245 L 372 245 Z" />
+
+    
+    <path fill="#EE7732" d="M 495 372 C 585 372, 650 432, 650 500 C 650 568, 585 628, 495 628 C 555 606, 598 558, 598 500 C 598 442, 555 394, 495 372 Z" />
+
+    
+    <path fill="#192837" clip-path="url(#lower-arc-clip)" d="M 409 495 L 467 495 C 467 558, 505 595, 552 595 C 600 595, 635 554, 635 495 C 635 436, 598 395, 548 395 C 522 395, 500 404, 485 418 L 485 344 C 506 336, 528 332, 552 332 C 635 332, 694 402, 694 495 C 694 588, 635 658, 552 658 C 468 658, 409 592, 409 495 Z" />
+
+    
+    <path fill="#156CC8" clip-path="url(#upper-arc-clip)" d="M 409 495 L 467 495 C 467 558, 505 595, 552 595 C 600 595, 635 554, 635 495 C 635 436, 598 395, 548 395 C 522 395, 500 404, 485 418 L 485 344 C 506 336, 528 332, 552 332 C 635 332, 694 402, 694 495 C 694 588, 635 658, 552 658 C 468 658, 409 592, 409 495 Z" />
+
+    
+    <path fill="#156CC8" d="M 268 332 L 332 332 L 332 462 L 508 462 L 508 426 L 602 492 L 508 558 L 508 522 L 332 522 L 332 654 L 268 654 Z" />
+
+    
+    <path fill="#EE7732" d="M 686 402 L 798 492 L 686 582 C 702 552, 710 523, 710 492 C 710 461, 702 432, 686 402 Z" />
+  </g>
+
+  
+  <g id="Hbotics-Wordmark">
+    
+    <text x="72" y="885" class="brand-text" fill="#156CC8">H</text>
+
+    
+    <text x="242" y="885" class="brand-text" fill="#192837">botıcs</text>
+
+    
+    <circle cx="678" cy="726" r="23" fill="#EE7732" />
+  </g>
+</svg>
