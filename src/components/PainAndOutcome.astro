@@ -1,0 +1,79 @@
+---
+import { DELIVERABLES } from '../config/site';
+---
+
+<section id="ket-qua" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <!-- Pain Point vs Solution -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="glass-card rounded-2xl p-6 sm:p-8">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-rose-400">
+        Nỗi đau khi tự học ROS 2 rời rạc
+      </div>
+      <h2 class="mt-2 text-2xl font-bold text-white">Vì sao 80% sinh viên bỏ cuộc giữa chừng?</h2>
+      <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+        <li class="flex gap-3">
+          <span class="mt-0.5 text-rose-400">✕</span>
+          <span>Mất cả tuần cài Ubuntu, ROS 2, Gazebo, sửa lỗi dependency chưa kịp viết dòng code nào.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 text-rose-400">✕</span>
+          <span>Video YouTube dạy ROS 1 cũ hoặc chỉ dừng ở <code class="font-mono text-xs text-slate-200">turtlesim</code>, không ghép được thành AMR hoàn chỉnh.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 text-rose-400">✕</span>
+          <span>Mô phỏng chạy được nhưng đem xuống Raspberry Pi &amp; LiDAR thật thì lệch TF, kẹt Nav2, trôi bản đồ.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="glass-card-highlight rounded-2xl p-6 sm:p-8">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
+        Cách HBOT Robotics Lab giải quyết
+      </div>
+      <h2 class="mt-2 text-2xl font-bold text-white">Học thẳng trên kiến trúc AMR đã chạy thật</h2>
+      <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-200">
+        <li class="flex gap-3">
+          <span class="mt-0.5 text-emerald-400">✓</span>
+          <span><strong>Docker 1-click (`hbot-edu:jazzy`):</strong> Ubuntu hay Windows 11 WSL2 đều chạy được sau 15 phút.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 text-emerald-400">✓</span>
+          <span><strong>100% Sim-to-Real Parity:</strong> Chung URDF/Xacro, chung TF, chung Nav2 &amp; Web HMI từ Gazebo ra robot thật.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-0.5 text-emerald-400">✓</span>
+          <span><strong>Code chuẩn sản phẩm:</strong> Driver STM32 &amp; Web HMI viết bằng C++17, Docker cross-compile ARM64 cho Pi.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4 Deliverables -->
+  <div class="mt-16">
+    <div class="max-w-2xl">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
+        Sản phẩm bạn tự tay chạy được
+      </div>
+      <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+        4 cột mốc đầu ra rõ ràng sau khóa học
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {DELIVERABLES.map((item) => (
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5 transition hover:border-cyan-400/40">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-cyan-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-cyan-300">
+                {item.tag}
+              </span>
+              <span class="font-mono text-[11px] text-emerald-300">{item.metric}</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-white">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

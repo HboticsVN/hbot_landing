@@ -1,0 +1,48 @@
+---
+import { SITE } from '../config/site';
+---
+
+<section id="giang-vien" class="border-y border-slate-800/80 bg-[#0b101d]/70 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <!-- Avatar / Visual Card -->
+      <div class="lg:col-span-4">
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div
+            class="mx-auto flex h-28 w-28 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/20 border border-cyan-400/40 font-mono text-3xl font-extrabold text-cyan-300"
+          >
+            HBOT
+          </div>
+          <div class="mt-4 text-lg font-bold text-white">{SITE.instructor.name}</div>
+          <div class="mt-1 font-mono text-xs text-cyan-300">AMR Engineer · TLU Lecturer · HUST PhD</div>
+          <p class="mt-3 text-xs text-slate-400">
+            (Thay ảnh chân dung thật bên cạnh robot HBOT tại <code class="font-mono">public/images/instructor.jpg</code>)
+          </p>
+        </div>
+      </div>
+
+      <!-- Bio & Credentials -->
+      <div class="lg:col-span-8">
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
+          Người trực tiếp hướng dẫn
+        </div>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+          Kết hợp 8+ năm thực chiến AMR công nghiệp và tư duy hệ thống học thuật
+        </h2>
+
+        <ul class="mt-6 space-y-3 text-sm text-slate-200 sm:text-base">
+          {SITE.instructor.roles.map((role) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-400"></span>
+              <span>{role}</span>
+            </li>
+          ))}
+        </ul>
+
+        <blockquote class="mt-6 rounded-xl border-l-4 border-cyan-400 bg-slate-900/80 p-4 text-sm italic leading-relaxed text-slate-300">
+          “{SITE.instructor.quote}”
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>

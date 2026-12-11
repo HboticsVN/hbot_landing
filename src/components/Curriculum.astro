@@ -1,0 +1,112 @@
+---
+import { MODULES, SITE } from '../config/site';
+---
+
+<section id="giao-trinh" class="border-y border-slate-800/80 bg-[#0b101d]/70 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
+          Giáo trình chi tiết · 8 Module (6 tuần Cohort)
+        </div>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+          Đi thẳng từ từng package thật trong <code class="font-mono text-cyan-300">hbot-edu</code>
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Mô hình <strong>Flipped Classroom</strong>: Video bài giảng ngắn (8–15p) + Lab thực hành mở sẵn từ Thứ Hai;
+          Live tối Thứ 5 ({SITE.cohort.liveSchedule}) tập trung chữa lỗi, demo robot thật và Q&amp;A.
+        </p>
+      </div>
+
+      <!-- Track Filter Pills -->
+      <div class="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1 text-xs font-semibold">
+        <button
+          type="button"
+          data-filter="all"
+          class="curriculum-tab cursor-pointer rounded-lg bg-cyan-400 px-3.5 py-2 text-slate-950 transition"
+        >
+          Tất cả (M0–M7)
+        </button>
+        <button
+          type="button"
+          data-filter="core"
+          class="curriculum-tab cursor-pointer rounded-lg px-3.5 py-2 text-slate-300 transition hover:text-white"
+        >
+          Core Sim (M0–M5)
+        </button>
+        <button
+          type="button"
+          data-filter="pro"
+          class="curriculum-tab cursor-pointer rounded-lg px-3.5 py-2 text-slate-300 transition hover:text-white"
+        >
+          Hardware Pi (M6–M7)
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {MODULES.map((m) => (
+        <article
+          data-track={m.track}
+          class="module-card glass-card rounded-2xl p-5 transition hover:border-cyan-500/40"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 font-mono text-xs font-bold text-cyan-300">
+                {m.code}
+              </span>
+              <span class="font-mono text-xs text-slate-400">{m.week}</span>
+            </div>
+            <span
+              class={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                m.track === 'core'
+                  ? 'bg-emerald-500/10 text-emerald-300'
+                  : 'bg-amber-500/15 text-amber-300'
+              }`}
+            >
+              {m.track === 'core' ? 'Online Core + Cohort' : 'Pro & Cohort Sim-to-Real'}
+            </span>
+          </div>
+
+          <h3 class="mt-3 text-base font-bold text-white sm:text-lg">{m.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">{m.summary}</p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {m.packages.map((pkg) => (
+              <code class="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-cyan-200/90 border border-slate-800">
+                {pkg}
+              </code>
+            ))}
+          </div>
+
+          <div class="mt-4 border-t border-slate-800/80 pt-3 text-xs text-slate-300">
+            <span class="font-semibold text-emerald-300">Đầu ra: </span>
+            {m.deliverable}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.curriculum-tab');
+  const cards = document.querySelectorAll<HTMLElement>('.module-card');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.filter;
+      tabs.forEach((t) => {
+        t.classList.remove('bg-cyan-400', 'text-slate-950');
+        t.classList.add('text-slate-300');
+      });
+      tab.classList.add('bg-cyan-400', 'text-slate-950');
+      tab.classList.remove('text-slate-300');
+
+      cards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.track === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

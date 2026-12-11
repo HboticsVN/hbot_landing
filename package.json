@@ -1,0 +1,17 @@
+{
+  "name": "hbot-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Landing Page hệ sinh thái khóa học HBOT AMR (ROS 2 Jazzy · Sim-to-Real)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

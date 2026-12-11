@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE.brand} — ${SITE.tagline}`,
+  description = SITE.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen selection:bg-cyan-500/30 selection:text-cyan-200">
+    <!-- Top Sticky Navigation -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+        <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-white">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-emerald-400 font-mono text-sm font-extrabold text-slate-950"
+          >
+            HB
+          </span>
+          <span class="text-base sm:text-lg">{SITE.brand}</span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+          <a href="/#ket-qua" class="transition hover:text-cyan-300">Sản phẩm đầu ra</a>
+          <a href="/#giao-trinh" class="transition hover:text-cyan-300">Giáo trình</a>
+          <a href="/#hoc-phi" class="transition hover:text-cyan-300">Học phí</a>
+          <a href="/#giang-vien" class="transition hover:text-cyan-300">Giảng viên</a>
+          <a href="/blog" class="transition hover:text-cyan-300">Blog kỹ thuật</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            href="/#hoc-phi"
+            class="rounded-lg bg-cyan-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-4 sm:text-sm"
+          >
+            Đăng ký K1
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-slate-800/80 bg-[#060911] py-12 text-sm text-slate-400">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6">
+        <div>
+          <div class="font-bold text-white">{SITE.brand}</div>
+          <p class="mt-2 leading-relaxed text-slate-400">
+            Hệ sinh thái đào tạo thực chiến Robot Tự hành AMR (ROS 2 Jazzy · Gazebo Harmonic · Sim-to-Real).
+          </p>
+        </div>
+        <div>
+          <div class="font-semibold text-white">Liên kết nhanh</div>
+          <ul class="mt-2 space-y-1.5">
+            <li><a href="/#giao-trinh" class="hover:text-cyan-300">Giáo trình 8 Module</a></li>
+            <li><a href="/#hoc-phi" class="hover:text-cyan-300">Bảng học phí & Cohort K1</a></li>
+            <li><a href="/blog" class="hover:text-cyan-300">Blog kỹ thuật ROS 2</a></li>
+            <li><a href="/#faq" class="hover:text-cyan-300">Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white">Cộng đồng & Hỗ trợ</div>
+          <ul class="mt-2 space-y-1.5">
+            <li>
+              <a href={SITE.skoolCommunityUrl} target="_blank" rel="noreferrer" class="hover:text-cyan-300">
+                Cộng đồng học tập trên Skool ↗
+              </a>
+            </li>
+            <li>
+              <a href={SITE.youtubeUrl} target="_blank" rel="noreferrer" class="hover:text-cyan-300">
+                YouTube HBOT Robotics Lab ↗
+              </a>
+            </li>
+            <li>Email: <a href={`mailto:${SITE.email}`} class="text-slate-300 hover:text-cyan-300">{SITE.email}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mx-auto mt-10 max-w-6xl border-t border-slate-800/70 px-4 pt-6 text-xs text-slate-500 sm:px-6">
+        © {new Date().getFullYear()} {SITE.brand}. Xây dựng trên nền tảng mã nguồn HBOT AMR.
+      </div>
+    </footer>
+  </body>
+</html>

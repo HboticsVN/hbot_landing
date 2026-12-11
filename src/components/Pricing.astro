@@ -1,0 +1,93 @@
+---
+import { PRICING_TIERS, SITE } from '../config/site';
+---
+
+<section id="hoc-phi" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <div class="mx-auto max-w-3xl text-center">
+    <div class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
+      Học phí hướng giá mềm cho sinh viên &amp; kỹ sư trẻ
+    </div>
+    <h2 class="mt-2 text-2xl font-bold text-white sm:text-4xl">
+      Chọn lộ trình phù hợp với mục tiêu của bạn
+    </h2>
+    <p class="mt-3 text-sm text-slate-400 sm:text-base">
+      Thanh toán linh hoạt qua <strong>VietQR ngân hàng nội địa</strong> (không cần thẻ Visa) · Toàn bộ video &amp;
+      cộng đồng học tập vận hành gọn gàng trên <strong>Skool</strong>.
+    </p>
+    <div
+      class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300"
+    >
+      <span>🎓 {SITE.cohort.groupDiscountNote}</span>
+    </div>
+  </div>
+
+  <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    {PRICING_TIERS.map((tier) => (
+      <div
+        class={`relative flex flex-col justify-between rounded-2xl p-6 ${
+          tier.highlight ? 'glass-card-highlight' : 'glass-card'
+        }`}
+      >
+        <div>
+          {tier.badge && (
+            <div class="mb-3 inline-block rounded-full bg-cyan-400/15 px-3 py-1 text-[11px] font-bold text-cyan-300 border border-cyan-400/30">
+              {tier.badge}
+            </div>
+          )}
+
+          <h3 class="text-lg font-bold text-white">{tier.name}</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-400">{tier.subtitle}</p>
+
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="font-mono text-3xl font-extrabold text-white">{tier.priceDisplay}</span>
+            {tier.originalPriceDisplay && (
+              <span class="font-mono text-sm text-slate-500 line-through">
+                {tier.originalPriceDisplay}
+              </span>
+            )}
+          </div>
+
+          <ul class="mt-6 space-y-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            {tier.features.map((feat) => (
+              <li class="flex gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span>
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+
+          {tier.note && (
+            <p class="mt-4 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 text-xs text-cyan-200">
+              {tier.note}
+            </p>
+          )}
+        </div>
+
+        <button
+          type="button"
+          data-open-tier={tier.id}
+          class={`mt-7 w-full cursor-pointer rounded-xl px-4 py-3 text-sm font-bold transition ${
+            tier.highlight
+              ? 'bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-300'
+              : tier.isFree
+                ? 'border border-slate-700 bg-slate-900 text-white hover:border-cyan-400/60'
+                : 'bg-slate-800 text-white hover:bg-slate-700'
+          }`}
+        >
+          {tier.ctaText}
+        </button>
+      </div>
+    ))}
+  </div>
+
+  <!-- Schedule & Cohort Info Strip -->
+  <div class="mt-8 glass-card flex flex-col items-start justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+    <div class="text-sm text-slate-300">
+      <strong class="text-white">{SITE.cohort.batchName}:</strong> Khai giảng {SITE.cohort.startDate} ·
+      Lịch Live: <span class="text-cyan-300">{SITE.cohort.liveSchedule}</span> · Hoàn tiền 100% trong 7 ngày đầu.
+    </div>
+    <span class="shrink-0 rounded-full bg-amber-500/15 px-3 py-1 font-mono text-xs font-semibold text-amber-300">
+      Giới hạn {SITE.cohort.seatsTotal} học viên/lớp
+    </span>
+  </div>
+</section>
